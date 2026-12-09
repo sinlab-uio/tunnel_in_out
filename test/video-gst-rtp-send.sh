@@ -6,17 +6,20 @@
 
 # Parameter 1: destination IP address
 # DEST=${1:-192.168.50.3}
-DEST=${1:-158.42.251.4}
+# DEST=${1:-158.42.251.4}
+DEST=${1:-10.20.12.6} # Raul's UPV machine
 
 # Parameter 2: destination port, 5004 is the classical WebRTC potr
 # UPV listens on port 6656
 # webrtc in NREC listens on port 5004
-PORT=${2:-5004}
+# PORT=${2:-5004}
 # PORT=${2:-6656}
+PORT=${2:-6654} # Raul's UPV client
 
 # Parameter 3: cpu or gpu encoding, gpu is default
 #              gpu doesn't work yet
-ENCODER="${3:-cpu}"
+# ENCODER="${3:-cpu}"
+ENCODER="${3:-gpu}"
 
 # Parameter 4: video device to read from, machine could have several, default is /dev/video0
 #              depending on the device properties, set the resolution of the input stream
