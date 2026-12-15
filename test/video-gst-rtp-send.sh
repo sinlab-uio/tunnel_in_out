@@ -65,14 +65,39 @@ else
     # Consider the bitrate value. bitrate=5000 means 5Mbit/s. It may be a good idea to use 1000 or 2000.
 
     set -x
+#    gst-launch-1.0 -v v4l2src device=${DEVICE} ! image/jpeg,width=${INPUTX},height=${INPUTY},framerate=30/1 \
+#        ! jpegdec \
+#        ! cudaupload \
+#        ! cudaconvert \
+#        ! cudascale ! "video/x-raw(memory:CUDAMemory),width=${SCALEX},height=${SCALEY}" \
+#        ! nvh264enc preset=low-latency-hp rc-mode=cbr bitrate=2000 gop-size=60 zerolatency=true \
+#        ! rtph264pay config-interval=1 pt=96 \
+#        ! udpsink host=${DEST} port=${PORT}
+  if true; then
+        # io-mode=mmap
+        # do-timestamp=true
+        # ! video/x-raw,format=YUY2,width=1920 ...
+        # ! queue max-size-buffers=1 leaky=downstream
     gst-launch-1.0 -v v4l2src device=${DEVICE} ! image/jpeg,width=${INPUTX},height=${INPUTY},framerate=30/1 \
         ! jpegdec \
         ! cudaupload \
         ! cudaconvert \
-        ! cudascale ! "video/x-raw(memory:CUDAMemory),width=${SCALEX},height=${SCALEY}" \
-	! nvh264enc preset=low-latency-hp rc-mode=cbr bitrate=2000 gop-size=60 zerolatency=true \
-	! rtph264pay config-interval=1 pt=96 \
+        ! cudascale ! "video/x-raw(memory:CUDAMemory),format=NV12,width=${SCALEX},height=${SCALEY}" \
+        ! nvh264enc preset=low-latency-hp rc-mode=cbr bitrate=2000 gop-size=60 zerolatency=true \
+        ! rtph264pay pt=96 mtu=1400 config-interval=-1 \
+        ! udpsink host=${DEST} port=${PORT} sync=false async=false
+        # ! nvh264enc preset=p1 tune=ultra-low-latency rc-mode=cbr bitrate=15000 bframes=0 rc-lookahead=0 zero-reorder-delay=true gop-size=30 repeat-sequence-header=true \
+        # ! h264parse config-interval=-1 \
+  else
+    gst-launch-1.0 -v v4l2src device=${DEVICE} ! image/jpeg,width=${INPUTX},height=${INPUTY},framerate=30/1 \
+        ! jpegdec \
+        ! cudaupload \
+        ! cudaconvert \
+        ! cudascale ! "video/x-raw(memory:CUDAMemory),format=NV12,width=${SCALEX},height=${SCALEY}" \
+        ! nvh264enc preset=low-latency-hp zerolatency=true rc-mode=cbr bitrate=2000 gop-size=60 \
+        ! rtph264pay config-interval=1 pt=96 \
         ! udpsink host=${DEST} port=${PORT}
+  fi
     set +x
 fi
 
