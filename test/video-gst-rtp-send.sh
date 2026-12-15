@@ -67,13 +67,16 @@ else
     set -x
   if true; then
 #        ! nvjpegdec
+#        ! jpegdec \
+#        ! cudaupload \
+#        ! cudaconvert \
+#        ! cudascale ! "video/x-raw(memory:CUDAMemory),format=NV12,width=${SCALEX},height=${SCALEY}" \
 #        ! cudaconvertscale ! "video/x-raw(memory:CUDAMemory),format=NV12,width=${SCALEX},height=${SCALEY}" \
 #        ! nvh264enc preset=low-latency-hp rc-mode=cbr bitrate=2000 gop-size=60 zerolatency=true \
       gst-launch-1.0 -v v4l2src io-mode=mmap do-timestamp=true device=${DEVICE} ! image/jpeg,width=${INPUTX},height=${INPUTY},framerate=30/1 \
         ! jpegdec \
         ! cudaupload \
-        ! cudaconvert \
-        ! cudascale ! "video/x-raw(memory:CUDAMemory),format=NV12,width=${SCALEX},height=${SCALEY}" \
+        ! cudaconvertscale ! "video/x-raw(memory:CUDAMemory),format=NV12,width=${SCALEX},height=${SCALEY}" \
         ! nvh264enc preset=p1 tune=ultra-low-latency bframes=0 rc-lookahead=0 rc-mode=cbr bitrate=2000 gop-size=15 repeat-sequence-header=true \
         ! rtph264pay pt=96 mtu=1400 config-interval=-1 \
         ! udpsink host=${DEST} port=${PORT} sync=false async=false
