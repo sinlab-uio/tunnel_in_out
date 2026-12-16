@@ -83,6 +83,7 @@ meson setup build \
   --libdir=lib \
   --buildtype=release \
   -Dauto_features=enabled \
+  -Ddoc=disabled \
   -Dbase=enabled -Dgood=enabled -Dbad=enabled -Dugly=enabled -Dlibav=enabled \
   -Dgst-plugins-base:app=enabled \
   -Dgst-plugins-base:videoconvertscale=enabled \
@@ -107,6 +108,12 @@ rejects an option name, check `meson configure build | grep <name>`, since names
 sometimes change between releases. At the end of the run, check the summary to 
 confirm nvcodec, x264 and RTO are actually enabled. If they are not, you are 
 probably missing prerequisites (meaning that this guide is probably incompleter).
+
+If something goes wrong, you can reset and restart the configuration:
+```
+meson setup --wipe build --prefix=$HOME/Install/gstreamer --libdir=lib [everything else]
+```
+
 
 ## Build and install
 
