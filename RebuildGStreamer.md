@@ -53,9 +53,9 @@ old for GStreamer 1.28, so we must install a private one using a dedicated Pytho
 environment in $HOME.
 
 ```
-python3 -m venv ~/venv-meson
-~/venv-meson/bin/pip install meson ninja
-export PATH=~/venv-meson/bin:$PATH
+python3 -m venv ~/Install/venv-meson
+~/Install/venv-meson/bin/pip install meson ninja
+export PATH=~/Install/venv-meson/bin:$PATH
 ```
 
 ## Fetch GStreamer from source
@@ -64,6 +64,8 @@ Check out GStreamer from its current home and select the latest release. At the 
 of this writing, that 1.28.4.
 
 ```
+mkdir -p ~/GIT
+cd ~/GIT
 git clone https://gitlab.freedesktop.org/gstreamer/gstreamer.git
 cd gstreamer
 git tag -l '1.28.*'
@@ -77,7 +79,7 @@ need explicit and to let autodetect pick up all kinds of other stuff.
 
 ```
 meson setup build \
-  --prefix=$HOME/install \
+  --prefix=$HOME/Install/gstreamer \
   --libdir=lib \
   --buildtype=release \
   -Dauto_features=enabled \
@@ -115,11 +117,11 @@ ninja -C build install
 
 ## Maintain environment settings to use this GStreamer
 
-Here: store an environment file `$HOME/install/gst-env.sh` and source it before 
-using the GStreamer in `$HOME/install`:
+Here: store an environment file `$HOME/Install/gstreamer/gst-env.sh` and source it before 
+using the GStreamer in `$HOME/Install/gstreamer/`:
 
 ```
-export GST_PREFIX=$HOME/install
+export GST_PREFIX=$HOME/Install/gstreamer
 export PATH=$GST_PREFIX/bin:$PATH
 export LD_LIBRARY_PATH=$GST_PREFIX/lib:/usr/local/cuda/lib64:$LD_LIBRARY_PATH
 export PKG_CONFIG_PATH=$GST_PREFIX/lib/pkgconfig:$PKG_CONFIG_PATH
@@ -135,7 +137,7 @@ plugins in our, the system GStreamer hopefully does this elsewere. Now, to use t
 environment, source it with `.` or `source` depending on your shell:
 
 ```
-source ~/install/gst-env.sh
+source ~/Install/gst-env.sh
 ```
 
 Check that you are actually seeing the right version, and the required plugins. The 
