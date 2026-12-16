@@ -82,7 +82,7 @@ meson setup build \
   --prefix=$HOME/Install/gstreamer \
   --libdir=lib \
   --buildtype=release \
-  -Dauto_features=enabled \
+  -Dauto_features=disabled \
   -Ddoc=disabled \
   -Dbase=enabled -Dgood=enabled -Dbad=enabled -Dugly=enabled -Dlibav=enabled \
   -Dgst-plugins-base:app=enabled \
