@@ -84,24 +84,23 @@ meson setup build \
   --libdir=lib \
   --buildtype=release \
   -Dauto_features=disabled \
-  -Ddoc=disabled \
-  -Dbase=enabled -Dgood=enabled -Dbad=enabled -Dugly=enabled -Dlibav=enabled \
+  -Dbase=enabled -Dgood=enabled -Dbad=enabled -Dugly=disabled -Dlibav=disabled \
   -Dgst-plugins-base:app=enabled \
   -Dgst-plugins-base:videoconvertscale=enabled \
   -Dgst-plugins-base:videotestsrc=enabled \
   -Dgst-plugins-base:playback=enabled \
   -Dgst-plugins-base:typefind=enabled \
-  -Dgst-plugins-base:x11=enabled \
-  -Dgst-plugins-good:v4l2=enabled \
-  -Dgst-plugins-good:v4l2-gudev=enabled \
-  -Dgst-plugins-good:rtp=enabled \
-  -Dgst-plugins-good:rtpmanager=enabled \
+  -Dgst-plugins-base:x11=enabled -Dgst-plugins-base:xvideo=disabled \
+  -Dgst-plugins-good:v4l2=enabled -Dgst-plugins-good:v4l2-gudev=enabled \
+  -Dgst-plugins-good:rtp=enabled  -Dgst-plugins-good:rtpmanager=enabled \
   -Dgst-plugins-good:udp=enabled \
   -Dgst-plugins-good:jpeg=enabled \
   -Dgst-plugins-good:autodetect=enabled \
   -Dgst-plugins-bad:nvcodec=enabled \
   -Dgst-plugins-bad:videoparsers=enabled \
-  -Dtools=enabled
+  -Dgst-plugins-bad:gl=disabled \
+  -Dtools=enabled -Dtests=disabled -Dexamples=disabled -Ddoc=disabled \
+  -Dintrospection=disabled -Dpython=disabled -Drs=disabled
 ```
 
 `--libdir=lib` prevents Meson from messing up system and local libraries. If Meson 
