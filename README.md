@@ -1,5 +1,7 @@
 # UDP/TCP Firewall Tunnel
 
+Also required: [building an up-to-date GStreamer pipeline](RebuildGStreamer.md)
+
 A high-performance, bidirectional tunnel for forwarding UDP and TCP traffic through restrictive firewalls. Supports multiple simultaneous TCP connections with automatic reconnection and connection preservation.
 
 ## Features
