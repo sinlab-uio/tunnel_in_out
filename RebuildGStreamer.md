@@ -43,7 +43,8 @@ ls /usr/local/cuda/lib64/libnvrtc.so*
 sudo apt install build-essential git pkg-config flex bison nasm python3-venv \
     libglib2.0-dev libgudev-1.0-dev \
     libv4l-dev libjpeg-dev libx11-dev libdrm-dev \
-    x264 x265
+    x264 x265 \
+    liborc-0.4-dev liborc-0.4-dev-bin
 ```
 
 ## Install an updated Meson and Ninja
